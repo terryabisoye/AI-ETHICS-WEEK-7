@@ -1,0 +1,114 @@
+Part 1: Theoretical Understanding
+Q1: Define algorithmic bias and provide two examples of how it manifests in AI systems.
+Algorithmic bias refers to systematic and repeatable errors in a computer system that create unfair outcomes, such as favoring one arbitrary group of users over others. It is not necessarily intentional but typically stems from the input data, the assumptions made during model design, or the way the model is used in the real world.
+Examples:
+A hiring model trained only on past hires that were mostly men learns to prefer male candidates — so female applicants are scored lower.
+Loan Approval Systems: A system trained predominantly on data from wealthier or non-minority neighborhoods might assign higher risk scores to applicants from specific, lower-income minority areas, leading to unfairly high denial rates or interest rates, even when individual financial metrics are strong.
+Q2: Difference between transparency and explainability; why both matter.
+Transparency: Openness about how an AI system is built and what data or assumptions it uses (e.g., publishing model type, training data sources, performance metrics).
+
+
+Explainability: The ability to produce human-understandable reasons for particular outputs (e.g., “this candidate was rejected because of X features”).
+
+
+Why both matter: Transparency builds trust and enables oversight; explainability lets affected people and auditors understand decisions and contest them if needed. Together they support fairness, accountability, and ethical deployment.
+Q3: How does GDPR (General Data Protection Regulation) impact AI development in the EU?
+The GDPR, a landmark EU regulation, significantly impacts AI development by focusing on data processing and user rights. Key impacts include:
+"Right to an Explanation": Article 22 is often interpreted as a "right to an explanation" for decisions made solely by automated means that legally affect a person. This directly drives the need for Explainability (XAI) in models used for sensitive decisions (e.g., employment, credit).
+Data Minimization and Purpose Limitation: AI developers must ensure the data they collect is necessary, relevant, and used only for the purpose for which it was originally collected, forcing stricter protocols on training data collection and usage.
+Data Protection by Design: This principle requires integrating data protection safeguards into the design of AI systems from the very beginning, ensuring privacy is a core consideration, not an afterthought.
+2. Ethical Principles Matching
+Principle
+Definition
+B) Non-maleficence
+Ensuring AI does not harm individuals or society.
+C) Autonomy
+Respecting users’ right to control their data and decisions.
+D) Sustainability
+Designing AI to be environmentally friendly.
+A) Justice
+Fair distribution of AI benefits and risks.
+
+Part 2: Case Study Analysis
+
+Case 1: Biased Hiring Tool (Amazon)
+Tasks:
+1. Identify the source of bias (e.g., training data, model design).
+The primary source of bias was the training data (historical hiring patterns). Since the vast majority of successful past hires were male, the AI system learned to associate success with male-centric patterns. This is a form of historical bias, where the past unfair or discriminatory outcomes embedded in the data are simply reflected and amplified by the model.
+2. Propose three fixes to make the tool fairer.
+Data Remediation (Data Level): Re-weight the training data to achieve parity. Instead of training on 10 years of raw data, balance the input by equalizing the number of successful male and female applicant résumés, or by intentionally augmenting the number of successful female résumés.
+Model Constraints (Modeling Level): Introduce a fairness constraint during training (in-processing) that requires the model to achieve equal opportunity across protected groups (e.g., the true positive rate for female candidates must be statistically similar to that of male candidates).
+Blind Auditing (Deployment Level): Remove all sensitive attributes (gender-coded words, names, etc.) from the candidate data before the model processes it. The model outputs a score, but the final decision-maker performs a blind review of the top candidates to ensure diverse shortlists.
+3. Suggest metrics to evaluate fairness post-correction.
+Demographic Parity: The selection rate for female candidates should be approximately equal to the selection rate for male candidates.
+Equal Opportunity Difference (EOD): The True Positive Rate (TPR) for the advantaged group (male) should be close to the TPR for the disadvantaged group (female). $EOD = |TPR_{male} - TPR_{female}|$.
+Average Odds Difference: A composite metric that checks for equal opportunity (TPR) and equal accuracy among those who are qualified (False Positive Rate, FPR). This is a strong indicator of non-discriminatory treatment for both groups.
+
+Case 2: Facial Recognition in Policing
+
+1. Discuss ethical risks (e.g., wrongful arrests, privacy violations).
+Risk Category
+Discussion
+Bias and Wrongful Arrests (Justice/Non-maleficence)
+Studies show that facial recognition systems (especially older models) have significantly higher error rates (False Positives) for women and people of color, particularly Black individuals. This statistical disparity leads directly to higher risks of misidentification and, consequently, wrongful arrests, creating a disproportionate burden on minority communities and undermining trust in law enforcement.
+Privacy Violations (Autonomy)
+The omnipresent, passive, and covert nature of facial recognition allows for mass, ubiquitous surveillance without an individual's knowledge or consent. This chilling effect infringes on the right to privacy, freedom of assembly, and the ability to move freely in public spaces without being tracked, threatening democratic participation.
+Mission Creep
+Systems deployed for a narrow, non-sensitive purpose (e.g., finding lost people) can be rapidly and subtly expanded to more sensitive, aggressive, or discriminatory applications (e.g., tracking protestors or political activists).
+
+2. Recommend policies for responsible deployment.
+Mandatory Disparate Impact Testing: Before any deployment, the system must undergo rigorous testing to ensure its False Positive and False Negative rates are within an acceptable, near-zero tolerance across all demographic groups. If disparate impact is found, deployment should be halted until remediation.
+Human-in-the-Loop Veto: Facial recognition results should never be the sole basis for an arrest or punitive action. The output must serve only as an investigative lead, requiring independent verification by a human officer, and the use of the technology must be documented in the case file.
+Proportionality and Use Limitation: Limit deployment only to high-risk, severe criminal investigations where less-intrusive methods have failed. Explicitly ban its use for passive, real-time monitoring of public protests, or for tracking minor offenses (e.g., jaywalking, minor theft).
+
+Part 4: Ethical Reflection
+
+Personal Project Reflection
+
+Project Concept: A future AI-Powered Mental Health Chatbot designed to provide initial triage and resource recommendations for users experiencing anxiety or depression.
+
+Ethical AI Principles Adherence:
+Non-maleficence (Do No Harm): The highest priority is safety.
+Mitigation: The system will explicitly state that it is not a substitute for professional medical advice or emergency services. I would implement strict trigger phrases that, upon detection of suicidal ideation or self-harm, immediately halt the conversational flow and provide clear, geographically relevant, and prominent emergency contact information (988/999/111 hotlines, etc.). The model's responses would be rigorously audited by licensed mental health professionals before deployment to ensure compassionate, non-judgmental, and evidence-based language.
+Autonomy & Privacy (Data Control):
+Mitigation: Patient/user data will be treated with extreme sensitivity. The system will use Differential Privacy techniques, ensuring that any collected data used for future model training is anonymized by adding statistical noise to mask individual user inputs. Furthermore, users will be required to give explicit, opt-in consent for all data logging and will have a clear, accessible mechanism to request data deletion (Right to Erasure).
+Justice (Fairness):
+Mitigation: Mental health language and presentation vary significantly across cultures, dialects, and socio-economic groups. The training data must be culturally diverse and representative to avoid language bias that could cause the model to misunderstand or incorrectly triage users from underrepresented communities. I would proactively test the chatbot's effectiveness (True Positive Rate for serious issues) across different linguistic and demographic cohorts.
+
+300 word Report
+
+COMPAS Recidivism Risk Score Racial Bias Report
+This analysis evaluated racial disparities in COMPAS recidivism risk scores using the ProPublica dataset and IBM’s AI Fairness 360 toolkit. The dataset was filtered and processed to focus on African-American and Caucasian defendants, with risk predictions derived from COMPAS decile scores. Comprehensive fairness metrics and visualizations were generated to assess bias.
+Key Findings:
+
+
+False Positive Rate (FPR) Disparity: African-American defendants were significantly more likely to be incorrectly classified as high-risk compared to Caucasians. Specifically, African-Americans were approximately 1.8 times more likely to receive false positive predictions, meaning a higher proportion of non-reoffending African-Americans were flagged as high risk.
+
+
+False Negative Rate (FNR) Disparity: Caucasian defendants exhibited higher false negative rates, being roughly 1.4 times more likely to be incorrectly classified as low-risk when they did reoffend.
+
+
+Recidivism Rates and Sample Composition: The dataset included 54% African-American and 46% Caucasian defendants, with two-year recidivism rates of 52.4% and 39.8%, respectively.
+
+
+Fairness Metrics: Statistical parity differences, disparate impact, and equalized odds analyses confirmed that COMPAS predictions disproportionately affected African-Americans, violating fairness principles and potentially contributing to systemic inequalities in sentencing and pretrial decisions.
+
+
+Remediation Steps:
+
+
+Bias Mitigation Algorithms: Apply pre-processing, in-processing, or post-processing bias mitigation techniques from AI Fairness 360 to reduce FPR disparities.
+
+
+Model Retraining: Incorporate fairness-aware training methods, ensuring balanced treatment across racial groups.
+
+
+Regular Audits: Periodically assess algorithmic predictions using updated datasets and fairness metrics to detect emerging biases.
+
+
+Decision Support Transparency: Use interpretable risk assessment tools and provide judges with contextual guidance to avoid over-reliance on biased scores.
+
+
+Conclusion:
+The analysis highlights systemic racial disparities in COMPAS risk predictions, emphasizing the need for proactive bias mitigation and ongoing evaluation to promote equitable decision-making in the criminal justice system.
+
